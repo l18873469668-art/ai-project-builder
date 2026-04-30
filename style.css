@@ -71,7 +71,7 @@ button {
   color: var(--accent-dark);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -85,14 +85,14 @@ p {
 h1 {
   max-width: 820px;
   margin-bottom: 20px;
-  font-size: clamp(38px, 6vw, 72px);
+  font-size: 64px;
   line-height: 0.98;
   letter-spacing: 0;
 }
 
 h2 {
   margin-bottom: 0;
-  font-size: clamp(24px, 3vw, 38px);
+  font-size: 34px;
   line-height: 1.12;
   letter-spacing: 0;
 }
@@ -372,7 +372,11 @@ textarea:focus {
   }
 
   h1 {
-    font-size: clamp(36px, 13vw, 54px);
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 28px;
   }
 
   .hero {
@@ -386,5 +390,15 @@ textarea:focus {
 
   .secondary {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 24px;
   }
 }
