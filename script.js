@@ -47,19 +47,31 @@ function buildPlan(idea) {
   };
 }
 
+function escapeHtml(value) {
+  const replacements = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  };
+
+  return value.replace(/[&<>"']/g, (char) => replacements[char]);
+}
+
 function renderList(items) {
-  return `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 
 function renderPlan(plan) {
   resultContent.innerHTML = `
     <section class="result-block">
       <h3>1. 核心痛点</h3>
-      <p>${plan.pain}</p>
+      <p>${escapeHtml(plan.pain)}</p>
     </section>
     <section class="result-block">
       <h3>2. 解决方案</h3>
-      <p>${plan.value}</p>
+      <p>${escapeHtml(plan.value)}</p>
     </section>
     <section class="result-block">
       <h3>3. 长链推理流程</h3>
@@ -71,7 +83,7 @@ function renderPlan(plan) {
     </section>
     <section class="result-block">
       <h3>5. 具体成果</h3>
-      <p>${plan.output}</p>
+      <p>${escapeHtml(plan.output)}</p>
     </section>
   `;
 
